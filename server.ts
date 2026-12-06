@@ -6,7 +6,7 @@ import express, { type NextFunction, type Request, type Response } from 'express
 import multer from 'multer';
 import { GoogleGenAI, Type } from '@google/genai';
 
-const PORT = 3000;
+const PORT = process.env.PORT||3000;
 const ROOT_DIR = process.cwd();
 const DATA_DIR = path.join(ROOT_DIR, 'data');
 const DB_PATH = path.join(DATA_DIR, 'artify_db.json');
