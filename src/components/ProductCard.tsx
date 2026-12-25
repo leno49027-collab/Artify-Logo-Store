@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Download, Image as ImageIcon, Lock, Pencil, ShoppingBag } from 'lucide-react';
 import type { Product } from '../types';
 
@@ -18,6 +18,9 @@ export function ProductCard({
   onEditTemplate,
 }: ProductCardProps) {
   const [imgError, setImgError] = useState(false);
+  useEffect(() => {
+    setImgError(false);
+  }, [product.imagePath]);
   const canDownload = Boolean(product.isFree || product.isUnlocked);
 
   return (
